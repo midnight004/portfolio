@@ -2,6 +2,7 @@ import { useInView } from "react-intersection-observer";
 import { Cpu, Code2, Wifi, Brain, Settings2 } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { skillCategories } from "../data/skills";
+import { revealStyle } from "../hooks/useReveal";
 
 const iconMap: Record<string, React.ReactNode> = {
   cpu: <Cpu size={20} />,
@@ -70,9 +71,7 @@ export default function Skills() {
               style={{
                 backgroundColor: "var(--bg-card)",
                 borderColor: "var(--border)",
-                opacity: inView ? 1 : 0,
-                transform: inView ? "none" : "translateY(20px)",
-                transition: `opacity 0.5s ease ${catIndex * 0.1}s, transform 0.5s ease ${catIndex * 0.1}s`,
+                ...revealStyle(inView, catIndex * 0.1),
               }}
             >
               {/* Category header */}

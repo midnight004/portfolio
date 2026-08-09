@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, Mail, ArrowDown } from "lucide-react";
+import { profile } from "../data/profile";
 
-// Custom SVG icons for social platforms
 function GithubIcon({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -17,54 +17,43 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
     </svg>
   );
 }
-import { profile } from "../data/profile";
 
-// Subtle animated circuit/node SVG background
+// Subtle animated technical background
 function TechBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <svg
-        className="absolute inset-0 w-full h-full opacity-[0.18]"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ color: "var(--accent)" }}
-      >
+      <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" style={{ color: "var(--accent)" }}>
         <defs>
           <pattern id="tech-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.5" />
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.4" opacity="0.15" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#tech-grid)" />
-        {/* Animated nodes */}
-        <circle cx="15%" cy="20%" r="3" fill="currentColor" className="glow-dot" style={{ animationDelay: "0s" }} />
-        <circle cx="45%" cy="35%" r="2" fill="currentColor" className="glow-dot" style={{ animationDelay: "0.5s" }} />
-        <circle cx="75%" cy="25%" r="3" fill="currentColor" className="glow-dot" style={{ animationDelay: "1s" }} />
-        <circle cx="85%" cy="65%" r="2" fill="currentColor" className="glow-dot" style={{ animationDelay: "0.3s" }} />
-        <circle cx="25%" cy="70%" r="2" fill="currentColor" className="glow-dot" style={{ animationDelay: "0.8s" }} />
-        <circle cx="60%" cy="80%" r="3" fill="currentColor" className="glow-dot" style={{ animationDelay: "1.2s" }} />
-
-        {/* Connection lines */}
-        <line x1="15%" y1="20%" x2="45%" y2="35%" stroke="currentColor" strokeWidth="0.6" strokeDasharray="4 4">
+        <circle cx="15%" cy="20%" r="2.5" fill="currentColor" className="glow-dot" style={{ animationDelay: "0s" }} />
+        <circle cx="45%" cy="35%" r="1.8" fill="currentColor" className="glow-dot" style={{ animationDelay: "0.5s" }} />
+        <circle cx="75%" cy="25%" r="2.5" fill="currentColor" className="glow-dot" style={{ animationDelay: "1s" }} />
+        <circle cx="85%" cy="65%" r="1.8" fill="currentColor" className="glow-dot" style={{ animationDelay: "0.3s" }} />
+        <circle cx="25%" cy="70%" r="1.8" fill="currentColor" className="glow-dot" style={{ animationDelay: "0.8s" }} />
+        <line x1="15%" y1="20%" x2="45%" y2="35%" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" opacity="0.3">
           <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="2s" repeatCount="indefinite" />
         </line>
-        <line x1="45%" y1="35%" x2="75%" y2="25%" stroke="currentColor" strokeWidth="0.6" strokeDasharray="4 4">
+        <line x1="45%" y1="35%" x2="75%" y2="25%" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" opacity="0.3">
           <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="2.5s" repeatCount="indefinite" />
         </line>
-        <line x1="75%" y1="25%" x2="85%" y2="65%" stroke="currentColor" strokeWidth="0.6" strokeDasharray="4 4">
+        <line x1="75%" y1="25%" x2="85%" y2="65%" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" opacity="0.3">
           <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="2s" repeatCount="indefinite" />
         </line>
-        <line x1="25%" y1="70%" x2="45%" y2="35%" stroke="currentColor" strokeWidth="0.6" strokeDasharray="4 4">
-          <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="3s" repeatCount="indefinite" />
-        </line>
-        <line x1="60%" y1="80%" x2="85%" y2="65%" stroke="currentColor" strokeWidth="0.6" strokeDasharray="4 4">
-          <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="2.2s" repeatCount="indefinite" />
-        </line>
       </svg>
+      {/* Radial glow */}
+      <div className="absolute inset-0" style={{
+        background: "radial-gradient(ellipse 70% 60% at 20% 50%, rgba(59,130,246,0.06) 0%, transparent 70%)",
+      }} />
     </div>
   );
 }
 
-// Typing effect hook
-function useTypingEffect(phrases: string[], speed = 60, pause = 1800) {
+// Typing effect
+function useTypingEffect(phrases: string[], speed = 65, pause = 2000) {
   const [displayed, setDisplayed] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
@@ -74,25 +63,37 @@ function useTypingEffect(phrases: string[], speed = 60, pause = 1800) {
   useEffect(() => {
     const current = phrases[phraseIndex];
     if (!deleting && charIndex < current.length) {
-      timeout.current = setTimeout(() => {
-        setDisplayed(current.slice(0, charIndex + 1));
-        setCharIndex((c) => c + 1);
-      }, speed);
+      timeout.current = setTimeout(() => { setDisplayed(current.slice(0, charIndex + 1)); setCharIndex(c => c + 1); }, speed);
     } else if (!deleting && charIndex === current.length) {
       timeout.current = setTimeout(() => setDeleting(true), pause);
     } else if (deleting && charIndex > 0) {
-      timeout.current = setTimeout(() => {
-        setDisplayed(current.slice(0, charIndex - 1));
-        setCharIndex((c) => c - 1);
-      }, speed / 2);
+      timeout.current = setTimeout(() => { setDisplayed(current.slice(0, charIndex - 1)); setCharIndex(c => c - 1); }, speed / 2);
     } else if (deleting && charIndex === 0) {
       setDeleting(false);
-      setPhraseIndex((i) => (i + 1) % phrases.length);
+      setPhraseIndex(i => (i + 1) % phrases.length);
     }
     return () => { if (timeout.current !== null) clearTimeout(timeout.current); };
   }, [charIndex, deleting, phraseIndex, phrases, speed, pause]);
 
   return displayed;
+}
+
+// Staggered entrance — items animate in sequentially on first load
+function useEntrance() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+  return ready;
+}
+
+function entranceStyle(ready: boolean, delay: number): React.CSSProperties {
+  return {
+    opacity: ready ? 1 : 0,
+    transform: ready ? "translateY(0)" : "translateY(24px)",
+    transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
+  };
 }
 
 export default function Hero() {
@@ -103,157 +104,184 @@ export default function Hero() {
     "Connected Devices & IoT",
     "Industrial AI",
   ]);
-
-  const scrollToAbout = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const ready = useEntrance();
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center tech-grid-bg"
+      className="relative min-h-screen flex items-center tech-grid-bg overflow-hidden"
       style={{ paddingTop: "4rem" }}
     >
       <TechBackground />
 
-      {/* Gradient overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.06) 0%, transparent 70%)",
-        }}
-      />
+      <div className="section-container relative z-10 w-full py-16 lg:py-0">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 min-h-[calc(100vh-4rem)]">
 
-      <div className="section-container relative z-10 py-20">
-        <div className="max-w-3xl">
+          {/* ── LEFT: Text content ── */}
+          <div className="flex-1 max-w-xl lg:max-w-2xl py-8 lg:py-20">
 
-          {/* Name */}
-          <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-2"
-            style={{ color: "var(--text-primary)", letterSpacing: "-0.03em" }}
-          >
-            Rabah Bouguezel
-          </h1>
+            {/* Name */}
+            <div style={entranceStyle(ready, 0.1)}>
+              <h1
+                className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-tight mb-2"
+                style={{ color: "var(--text-primary)", letterSpacing: "-0.03em" }}
+              >
+                Rabah Bouguezel
+              </h1>
+            </div>
 
-          {/* Title */}
-          <p
-            className="text-lg sm:text-xl font-medium mb-5"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            Master 2 — Automation &amp; Industrial Informatics
-          </p>
+            {/* Title */}
+            <div style={entranceStyle(ready, 0.2)}>
+              <p className="text-lg sm:text-xl font-medium mb-4" style={{ color: "var(--text-secondary)" }}>
+                Master — Automation &amp; Industrial Informatics
+              </p>
+            </div>
 
-          {/* Typed specialization */}
+            {/* Typing */}
+            <div style={entranceStyle(ready, 0.3)}>
+              <div className="flex flex-wrap items-center gap-2 mb-5 text-sm font-medium" style={{ color: "var(--text-muted)" }}>
+                <span>Working in</span>
+                <span className="font-semibold" style={{ color: "var(--accent-light)" }} aria-live="polite">
+                  {typedText}
+                  <span className="cursor-blink ml-0.5" style={{ color: "var(--accent)" }}>|</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Tagline */}
+            <div style={entranceStyle(ready, 0.4)}>
+              <p className="text-base sm:text-lg font-medium mb-4 leading-relaxed" style={{ color: "var(--text-primary)" }}>
+                {profile.tagline}
+              </p>
+            </div>
+
+            {/* Bio */}
+            <div style={entranceStyle(ready, 0.5)}>
+              <p className="text-sm sm:text-base leading-relaxed mb-7" style={{ color: "var(--text-secondary)" }}>
+                {profile.shortBio}
+              </p>
+            </div>
+
+            {/* CTA buttons */}
+            <div style={entranceStyle(ready, 0.6)}>
+              <div className="flex flex-wrap gap-3 mb-6">
+                <a
+                  href="#projects"
+                  onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }}
+                  className="btn-primary"
+                >
+                  View My Projects
+                </a>
+                <a href={profile.cvFile} download className="btn-outline">
+                  <Download size={15} />
+                  Download CV
+                </a>
+                <a
+                  href="#contact"
+                  onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
+                  className="btn-outline"
+                >
+                  <Mail size={15} />
+                  Contact
+                </a>
+              </div>
+            </div>
+
+            {/* Social */}
+            <div style={entranceStyle(ready, 0.7)}>
+              <div className="flex flex-wrap items-center gap-5">
+                <a href={profile.github} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium no-underline transition-colors"
+                  style={{ color: "var(--text-muted)" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
+                  aria-label="GitHub">
+                  <GithubIcon size={16} /> GitHub
+                </a>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium no-underline transition-colors"
+                  style={{ color: "var(--text-muted)" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
+                  aria-label="LinkedIn">
+                  <LinkedinIcon size={16} /> LinkedIn
+                </a>
+                <a href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium no-underline transition-colors"
+                  style={{ color: "var(--text-muted)" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
+                  aria-label="Email">
+                  <Mail size={16} /> Email
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* ── RIGHT: Photo ── */}
           <div
-            className="flex flex-wrap items-center gap-2 mb-6 text-sm font-medium"
-            style={{ color: "var(--text-muted)" }}
+            className="flex-shrink-0 flex items-center justify-center lg:py-20"
+            style={entranceStyle(ready, 0.3)}
           >
-            <span>Working in</span>
-            <span
-              className="font-semibold"
-              style={{ color: "var(--accent-light)", minWidth: "0", wordBreak: "break-word" }}
-              aria-live="polite"
-            >
-              {typedText}
-              <span className="cursor-blink ml-0.5" style={{ color: "var(--accent)" }}>|</span>
-            </span>
-          </div>
-
-          {/* Tagline */}
-          <p
-            className="text-lg sm:text-xl font-medium mb-5 leading-snug max-w-2xl"
-            style={{ color: "var(--text-primary)" }}
-          >
-            {profile.tagline}
-          </p>
-
-          {/* Short bio */}
-          <p
-            className="text-base leading-relaxed mb-8 max-w-2xl"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            {profile.shortBio}
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col xs:flex-row flex-wrap gap-3 mb-8">
-            <a
-              href="#projects"
-              onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }}
-              className="btn-primary justify-center"
-            >
-              View My Projects
-            </a>
-            <a href={profile.cvFile} download className="btn-outline justify-center">
-              <Download size={16} />
-              Download CV
-            </a>
-            <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
-              className="btn-outline justify-center"
-            >
-              <Mail size={16} />
-              Contact Me
-            </a>
-          </div>
-
-          {/* Social links */}
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium transition-colors no-underline"
-              style={{ color: "var(--text-muted)" }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
-              aria-label="GitHub profile"
-            >
-              <GithubIcon size={18} />
-              GitHub
-            </a>
-            <span style={{ color: "var(--border)" }}>·</span>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium transition-colors no-underline"
-              style={{ color: "var(--text-muted)" }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
-              aria-label="LinkedIn profile"
-            >
-              <LinkedinIcon size={18} />
-              LinkedIn
-            </a>
-            <span style={{ color: "var(--border)" }}>·</span>
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 text-sm font-medium transition-colors no-underline"
-              style={{ color: "var(--text-muted)" }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
-              aria-label="Send email"
-            >
-              <Mail size={18} />
-              Email
-            </a>
+            <div className="relative">
+              {/* Outer decorative ring */}
+              <div
+                className="absolute -inset-3 rounded-full opacity-20"
+                style={{
+                  background: "conic-gradient(from 0deg, var(--accent), transparent, var(--accent-light), transparent, var(--accent))",
+                  animation: "spin 8s linear infinite",
+                }}
+                aria-hidden="true"
+              />
+              {/* Middle ring */}
+              <div
+                className="absolute -inset-1.5 rounded-full"
+                style={{
+                  border: "1px solid rgba(59,130,246,0.25)",
+                }}
+                aria-hidden="true"
+              />
+              {/* Photo */}
+              <div
+                className="relative rounded-full overflow-hidden"
+                style={{
+                  width: "clamp(200px, 28vw, 300px)",
+                  height: "clamp(200px, 28vw, 300px)",
+                  border: "2px solid rgba(59,130,246,0.4)",
+                  boxShadow: "0 0 40px rgba(59,130,246,0.15), 0 20px 60px rgba(0,0,0,0.3)",
+                }}
+              >
+                <img
+                  src="/pfp.png"
+                  alt="Rabah Bouguezel"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              {/* Small accent dots */}
+              <div
+                className="absolute -bottom-2 -right-2 w-5 h-5 rounded-full border-2"
+                style={{ backgroundColor: "var(--accent)", borderColor: "var(--bg-primary)" }}
+                aria-hidden="true"
+              />
+              <div
+                className="absolute -top-1 -left-3 w-3 h-3 rounded-full"
+                style={{ backgroundColor: "var(--accent-light)", opacity: 0.6 }}
+                aria-hidden="true"
+              />
+            </div>
           </div>
         </div>
       </div>
 
       {/* Scroll indicator */}
       <button
-        onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 transition-opacity hover:opacity-100 opacity-60"
+        onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-50 hover:opacity-100 transition-opacity"
         style={{ color: "var(--text-muted)" }}
-        aria-label="Scroll to About section"
+        aria-label="Scroll to About"
       >
         <span className="text-xs font-medium tracking-widest uppercase">scroll</span>
-        <ArrowDown size={16} className="animate-bounce" />
+        <ArrowDown size={14} className="animate-bounce" />
       </button>
     </section>
   );

@@ -9,12 +9,12 @@ import Education from "./components/Education";
 import Research from "./components/Research";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(true);
 
   useEffect(() => {
-    // Apply theme
     document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
@@ -22,6 +22,9 @@ export default function App() {
 
   return (
     <div>
+      {/* Scroll progress bar — sits above everything */}
+      <ScrollProgress />
+
       <a
         href="#about"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded btn-primary"
