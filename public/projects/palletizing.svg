@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" style="background:#0d1526">
+  <!-- Grid background -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2d45" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#3b82f6" opacity="0.7"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#0d1526"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="600" fill="#3b82f6" text-anchor="middle" opacity="0.8">AUTOMATED PALLETIZING SYSTEM — TIA PORTAL / FACTORY I/O</text>
+  
+  <!-- Conveyor 1 -->
+  <rect x="60" y="200" width="180" height="30" rx="4" fill="#1e2d45" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="150" y="220" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#60a5fa" text-anchor="middle">Conveyor Belt 1</text>
+  
+  <!-- Arrow -->
+  <line x1="245" y1="215" x2="290" y2="215" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+  
+  <!-- Sensor block -->
+  <rect x="295" y="190" width="80" height="50" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="335" y="213" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#93c5fd" text-anchor="middle">Proximity</text>
+  <text x="335" y="228" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#93c5fd" text-anchor="middle">Sensor</text>
+  
+  <!-- Arrow -->
+  <line x1="380" y1="215" x2="420" y2="215" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+  
+  <!-- PLC block - center -->
+  <rect x="425" y="155" width="120" height="120" rx="8" fill="#0f1f3d" stroke="#2563eb" stroke-width="2"/>
+  <text x="485" y="195" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">S7 PLC</text>
+  <text x="485" y="213" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#60a5fa" text-anchor="middle">TIA Portal</text>
+  <text x="485" y="230" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#475569" text-anchor="middle">Ladder Logic</text>
+  <text x="485" y="248" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#475569" text-anchor="middle">State Machine</text>
+  <text x="485" y="263" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#475569" text-anchor="middle">Counters</text>
+  
+  <!-- Arrow right from PLC -->
+  <line x1="550" y1="215" x2="590" y2="215" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+  
+  <!-- Conveyor 2 -->
+  <rect x="595" y="200" width="150" height="30" rx="4" fill="#1e2d45" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="670" y="220" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#60a5fa" text-anchor="middle">Conveyor Belt 2</text>
+  
+  <!-- Arrow from PLC down to pallet -->
+  <line x1="485" y1="280" x2="485" y2="320" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/>
+  
+  <!-- Pallet handler -->
+  <rect x="410" y="325" width="150" height="60" rx="6" fill="#172554" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="485" y="350" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#93c5fd" text-anchor="middle">Pallet Handler</text>
+  <text x="485" y="368" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Box Stacking · Layer Detection</text>
+  
+  <!-- Boxes on pallet visual -->
+  <rect x="150" y="310" width="30" height="25" rx="2" fill="#1d4ed8" opacity="0.8"/>
+  <rect x="185" y="310" width="30" height="25" rx="2" fill="#1d4ed8" opacity="0.8"/>
+  <rect x="220" y="310" width="30" height="25" rx="2" fill="#1d4ed8" opacity="0.8"/>
+  <rect x="150" y="282" width="30" height="25" rx="2" fill="#2563eb" opacity="0.7"/>
+  <rect x="185" y="282" width="30" height="25" rx="2" fill="#2563eb" opacity="0.7"/>
+  <rect x="220" y="282" width="30" height="25" rx="2" fill="#2563eb" opacity="0.5"/>
+  <text x="205" y="355" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#60a5fa" text-anchor="middle">Pallet</text>
+  
+  <!-- Factory IO badge -->
+  <rect x="590" y="300" width="140" height="50" rx="6" fill="#111827" stroke="#374151" stroke-width="1"/>
+  <text x="660" y="322" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="#9ca3af" text-anchor="middle">Factory I/O</text>
+  <text x="660" y="340" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">3D Simulation · OPC DA</text>
+  
+  <!-- Counter indicators -->
+  <rect x="65" y="130" width="90" height="40" rx="4" fill="#0f1f3d" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="110" y="148" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#60a5fa" text-anchor="middle">Box Counter</text>
+  <text x="110" y="163" font-family="monospace,sans-serif" font-size="13" font-weight="700" fill="#3b82f6" text-anchor="middle">CTU</text>
+  
+  <rect x="170" y="130" width="100" height="40" rx="4" fill="#0f1f3d" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="220" y="148" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#60a5fa" text-anchor="middle">Layer Counter</text>
+  <text x="220" y="163" font-family="monospace,sans-serif" font-size="13" font-weight="700" fill="#3b82f6" text-anchor="middle">CTU</text>
+</svg>

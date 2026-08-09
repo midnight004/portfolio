@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" style="background:#0d1526">
+  <defs>
+    <pattern id="grid5" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2d45" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arr5" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0891b2" opacity="0.8"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#0d1526"/>
+  <rect width="800" height="450" fill="url(#grid5)"/>
+  
+  <text x="400" y="40" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="600" fill="#0891b2" text-anchor="middle" opacity="0.9">IP SECURITY SYSTEM — NETWORK ARCHITECTURE</text>
+  
+  <!-- IP Cameras -->
+  <rect x="40" y="80" width="100" height="50" rx="6" fill="#0c1e26" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="90" y="103" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="#38bdf8" text-anchor="middle">IP Camera 1</text>
+  <text x="90" y="120" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">PoE · RTSP</text>
+  
+  <rect x="40" y="145" width="100" height="50" rx="6" fill="#0c1e26" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="90" y="168" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="#38bdf8" text-anchor="middle">IP Camera 2</text>
+  <text x="90" y="185" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">PoE · RTSP</text>
+  
+  <rect x="40" y="210" width="100" height="50" rx="6" fill="#0c1e26" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="90" y="233" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="#38bdf8" text-anchor="middle">IP Camera N</text>
+  <text x="90" y="250" font-family="Inter,system-ui,sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">Static IP</text>
+  
+  <!-- Lines to switch -->
+  <line x1="145" y1="105" x2="220" y2="185" stroke="#0891b2" stroke-width="1" opacity="0.6"/>
+  <line x1="145" y1="170" x2="220" y2="185" stroke="#0891b2" stroke-width="1" opacity="0.6"/>
+  <line x1="145" y1="235" x2="220" y2="185" stroke="#0891b2" stroke-width="1" opacity="0.6"/>
+  
+  <!-- PoE Switch -->
+  <rect x="225" y="155" width="120" height="60" rx="6" fill="#061827" stroke="#0891b2" stroke-width="2"/>
+  <text x="285" y="180" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#0891b2" text-anchor="middle">PoE Switch</text>
+  <text x="285" y="198" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">IP Addressing · VLANs</text>
+  
+  <!-- Arrow to NVR -->
+  <line x1="350" y1="185" x2="395" y2="185" stroke="#0891b2" stroke-width="2" marker-end="url(#arr5)"/>
+  
+  <!-- NVR -->
+  <rect x="400" y="140" width="140" height="100" rx="8" fill="#061827" stroke="#0891b2" stroke-width="2.5"/>
+  <text x="470" y="170" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#0891b2" text-anchor="middle">DVR / NVR</text>
+  <text x="470" y="190" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#38bdf8" text-anchor="middle">Recording Schedule</text>
+  <text x="470" y="207" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#38bdf8" text-anchor="middle">Motion Detection</text>
+  <text x="470" y="224" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">HDD Storage</text>
+  
+  <!-- Arrow to router -->
+  <line x1="545" y1="185" x2="585" y2="185" stroke="#0891b2" stroke-width="2" marker-end="url(#arr5)"/>
+  
+  <!-- Router -->
+  <rect x="590" y="155" width="120" height="60" rx="6" fill="#0c1e26" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="650" y="178" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#38bdf8" text-anchor="middle">Router</text>
+  <text x="650" y="196" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">Port Fwd · DDNS</text>
+  
+  <!-- Arrow to internet/remote -->
+  <line x1="650" y1="218" x2="650" y2="265" stroke="#0891b2" stroke-width="1.5" marker-end="url(#arr5)" stroke-dasharray="5 3"/>
+  
+  <!-- Remote access -->
+  <rect x="580" y="270" width="140" height="60" rx="6" fill="#0c1e26" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="650" y="295" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#38bdf8" text-anchor="middle">Remote Access</text>
+  <text x="650" y="313" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">Mobile · Desktop · DDNS</text>
+  
+  <!-- Tasks performed -->
+  <rect x="40" y="330" width="480" height="90" rx="8" fill="#111827" stroke="#374151" stroke-width="1"/>
+  <text x="60" y="355" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="#9ca3af">Tasks Performed:</text>
+  
+  <text x="60" y="375" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280">· Site survey &amp; camera placement optimization</text>
+  <text x="60" y="391" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280">· Static IP scheme configuration per installation</text>
+  <text x="60" y="407" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280">· Port forwarding + DDNS for remote monitoring</text>
+  
+  <text x="280" y="375" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280">· NVR recording schedule and retention policy</text>
+  <text x="280" y="391" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280">· Hardware diagnostics and fault isolation</text>
+  <text x="280" y="407" font-family="Inter,system-ui,sans-serif" font-size="9" fill="#6b7280">· Client documentation and system handover</text>
+</svg>
