@@ -12,7 +12,7 @@ export default function Education() {
         <SectionHeader
           label="Education"
           title="Academic Background"
-          description="Engineering studies at Université de Sétif 1, Algeria."
+          description="Engineering studies at Université Ferhat Abbas Sétif 1, Algeria."
         />
 
         <div className="relative max-w-2xl">

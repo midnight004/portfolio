@@ -35,7 +35,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-              Automation &amp; Industrial Informatics · Université de Sétif 1
+              Automation &amp; Industrial Informatics · Ferhat Abbas Sétif 1
             </p>
           </div>
 

@@ -1,15 +1,15 @@
 export const profile = {
   name: "Rabah Bouguezel",
-  title: "Master 2 — Automation & Industrial Informatics",
-  university: "Université de Sétif 1, Algeria",
+  title: "Master — Automation & Industrial Informatics",
+  university: "Université Ferhat Abbas Sétif 1",
   tagline: "Building intelligent, connected and automated systems at the intersection of automation, embedded systems and software.",
   shortBio: "Master's student in Automation and Industrial Informatics with hands-on experience in industrial automation, embedded systems, networking and software development.",
   email: "bouguezel.rabah@gmail.com",
   linkedin: "https://linkedin.com/in/rabah-bouguezel-a91831289",
   github: "https://github.com/midnight004",
-  location: "Algeria",
+  location: "Sétif, Algeria",
   cvFile: "/cv-rabah-bouguezel.pdf",
-  about: `I am a Master 2 student in Automation and Industrial Informatics at Université de Sétif 1, Algeria. My academic and practical experience sits at the intersection of industrial automation, embedded systems, networking and software development.
+  about: `I am a Master's student in Automation and Industrial Informatics at Université Ferhat Abbas Sétif 1, Algeria. My academic and practical experience sits at the intersection of industrial automation, embedded systems, networking and software development.
 
 Throughout my studies and professional experience, I have worked with PLC-based automation, embedded platforms, electronics, networking and software systems. I enjoy working on problems where hardware, software and intelligent control need to operate together.
 
@@ -22,8 +22,8 @@ I am particularly interested in robotics, cyber-physical systems, industrial AI,
 };
 
 export const quickStats = [
-  { label: "Degree", value: "Master 2", sub: "Automation & Industrial Informatics" },
+  { label: "Degree", value: "Master", sub: "Automation & Industrial Informatics" },
   { label: "Focus", value: "Automation · Embedded · Software", sub: "Engineering Profile" },
   { label: "Experience", value: "Technical Projects", sub: "Hands-on Engineering" },
-  { label: "University", value: "Sétif 1", sub: "Algeria" },
+  { label: "University", value: "Ferhat Abbas Sétif 1", sub: "Algeria" },
 ];

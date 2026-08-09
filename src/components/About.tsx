@@ -74,10 +74,10 @@ function LangBadge({ level }: { level: string }) {
 
 // Stats with counters
 const stats = [
-  { value: 5, suffix: "+", label: "Years of study", sub: "Engineering & Automation" },
-  { value: 5, suffix: "+", label: "Projects built", sub: "Real technical work" },
+  { value: 10, suffix: "+", label: "Projects built", sub: "Real technical work" },
   { value: 3, suffix: "", label: "Languages", sub: "Arabic · French · English" },
   { value: 10, suffix: "+", label: "Technologies", sub: "Across 5 domains" },
+  { value: 3, suffix: "", label: "Engineering domains", sub: "Automation · Embedded · Software" },
 ];
 
 export default function About() {
