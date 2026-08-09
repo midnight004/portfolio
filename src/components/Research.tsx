@@ -28,7 +28,7 @@ export default function Research() {
           description="Technical domains I am actively studying and exploring — where computation, control and physical systems converge."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {researchInterests.map((interest, i) => (
             <div
               key={interest.id}

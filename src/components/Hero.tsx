@@ -147,13 +147,13 @@ export default function Hero() {
 
           {/* Typed specialization */}
           <div
-            className="flex items-center gap-2 mb-6 text-sm font-medium"
+            className="flex flex-wrap items-center gap-2 mb-6 text-sm font-medium"
             style={{ color: "var(--text-muted)" }}
           >
             <span>Working in</span>
             <span
               className="font-semibold"
-              style={{ color: "var(--accent-light)", minWidth: "200px" }}
+              style={{ color: "var(--accent-light)", minWidth: "0", wordBreak: "break-word" }}
               aria-live="polite"
             >
               {typedText}
@@ -178,22 +178,22 @@ export default function Hero() {
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-3 mb-8">
+          <div className="flex flex-col xs:flex-row flex-wrap gap-3 mb-8">
             <a
               href="#projects"
               onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }}
-              className="btn-primary"
+              className="btn-primary justify-center"
             >
               View My Projects
             </a>
-            <a href={profile.cvFile} download className="btn-outline">
+            <a href={profile.cvFile} download className="btn-outline justify-center">
               <Download size={16} />
               Download CV
             </a>
             <a
               href="#contact"
               onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
-              className="btn-outline"
+              className="btn-outline justify-center"
             >
               <Mail size={16} />
               Contact Me
@@ -201,7 +201,7 @@ export default function Hero() {
           </div>
 
           {/* Social links */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href={profile.github}
               target="_blank"

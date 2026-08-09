@@ -48,21 +48,21 @@ export default function Education() {
                   style={item.current ? { borderColor: "rgba(59,130,246,0.4)" } : {}}
                 >
                   <div className="flex items-start justify-between gap-3 mb-3">
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-3 flex-1 min-w-0">
                       <div
                         className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
                         style={{ backgroundColor: "var(--accent-bg)", color: "var(--accent)" }}
                       >
                         <GraduationCap size={18} />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h3 className="text-base font-bold" style={{ color: "var(--text-primary)" }}>
                             {item.degree}
                           </h3>
                           {item.current && (
                             <span
-                              className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                              className="text-xs font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
                               style={{
                                 backgroundColor: "rgba(59,130,246,0.1)",
                                 color: "var(--accent)",
@@ -79,10 +79,20 @@ export default function Education() {
                         <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
                           {item.institution} · {item.location}
                         </p>
+                        <span
+                          className="inline-block mt-1.5 text-xs font-medium px-2 py-0.5 rounded-md sm:hidden"
+                          style={{
+                            backgroundColor: "var(--bg-secondary)",
+                            color: "var(--text-muted)",
+                            border: "1px solid var(--border)",
+                          }}
+                        >
+                          {item.period}
+                        </span>
                       </div>
                     </div>
                     <span
-                      className="text-xs font-medium px-2 py-1 rounded-md flex-shrink-0"
+                      className="hidden sm:inline text-xs font-medium px-2 py-1 rounded-md flex-shrink-0"
                       style={{
                         backgroundColor: "var(--bg-secondary)",
                         color: "var(--text-muted)",

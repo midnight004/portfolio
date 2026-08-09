@@ -53,7 +53,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:p-8"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-2 sm:p-6 md:p-8"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -68,7 +68,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
       {/* Modal */}
       <div
-        className="relative w-full max-w-3xl rounded-2xl border shadow-2xl my-8"
+        className="relative w-full max-w-3xl rounded-xl sm:rounded-2xl border shadow-2xl my-2 sm:my-8"
         style={{
           backgroundColor: "var(--bg-card)",
           borderColor: "var(--border)",
@@ -78,7 +78,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {/* Header image */}
         <div
           className="relative rounded-t-2xl overflow-hidden"
-          style={{ height: "220px", backgroundColor: "var(--bg-secondary)" }}
+          style={{ height: "160px", backgroundColor: "var(--bg-secondary)" }}
         >
           <img
             src={project.image}
@@ -124,7 +124,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Content */}
-        <div className="p-6 sm:p-8">
+        <div className="p-4 sm:p-6 md:p-8">
           {/* Tech tags */}
           <div className="flex flex-wrap gap-1.5 mb-7">
             {project.technologies.map((tech) => (
@@ -160,7 +160,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <TextBlock text={project.detail.overview} />
           </Section>
 
-          <div className="grid sm:grid-cols-2 gap-6 mb-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-7">
             <div>
               <h3 className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: "var(--accent)" }}>Problem</h3>
               <TextBlock text={project.detail.problem} />
@@ -191,7 +191,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <TextBlock text={project.detail.implementation} />
           </Section>
 
-          <div className="grid sm:grid-cols-2 gap-6 mb-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-7">
             <div>
               <h3 className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: "var(--accent)" }}>Challenges</h3>
               <TextBlock text={project.detail.challenges} />
