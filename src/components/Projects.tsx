@@ -18,56 +18,60 @@ const filters: { value: FilterOption; label: string }[] = [
   { value: "networking", label: "Networking" },
 ];
 
-// Featured project banner — palletizing system
-function FeaturedProject({ onView }: { onView: () => void }) {
-  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
+// IDs that get the wide featured banner treatment
+const FEATURED_IDS = ["palletizing-system", "sorting-by-height"];
+
+function FeaturedBanner({ project, onView, delay }: { project: Project; onView: () => void; delay: number }) {
+  const { ref, inView } = useInView({ threshold: 0.08, triggerOnce: true });
+
+  const thumbSrc = project.media?.images?.[0]?.src ?? project.image;
 
   return (
-    <div ref={ref} style={revealStyle(inView, 0)}>
+    <div ref={ref} style={revealStyle(inView, delay)} className="mb-6">
       <div
-        className="relative rounded-2xl border overflow-hidden mb-10 cursor-pointer group"
+        className="relative rounded-2xl border overflow-hidden cursor-pointer group"
         style={{
           backgroundColor: "var(--bg-card)",
-          borderColor: "rgba(59,130,246,0.35)",
-          backgroundImage: "radial-gradient(ellipse 80% 60% at 0% 50%, rgba(59,130,246,0.07) 0%, transparent 70%)",
+          borderColor: "rgba(59,130,246,0.3)",
+          backgroundImage: "radial-gradient(ellipse 70% 60% at 0% 50%, rgba(59,130,246,0.06) 0%, transparent 70%)",
         }}
         onClick={onView}
         tabIndex={0}
         role="button"
-        aria-label="View Automated Palletizing System case study"
+        aria-label={`View ${project.title} case study`}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onView(); }}
       >
-        {/* Featured badge */}
+        {/* Badge */}
         <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold"
           style={{ backgroundColor: "var(--accent)", color: "#fff" }}>
           <Star size={11} fill="currentColor" /> Featured Project
         </div>
 
         <div className="flex flex-col lg:flex-row">
-          {/* SVG diagram */}
-          <div className="lg:w-1/2 overflow-hidden" style={{ backgroundColor: "var(--bg-secondary)", minHeight: "240px" }}>
+          {/* Image */}
+          <div className="lg:w-[45%] flex-shrink-0 overflow-hidden"
+            style={{ backgroundColor: "var(--bg-secondary)", minHeight: "220px" }}>
             <img
-              src="/projects/palletizing.svg"
-              alt="Automated Palletizing System architecture diagram"
+              src={thumbSrc}
+              alt={`${project.title} preview`}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              style={{ minHeight: "240px" }}
+              style={{ minHeight: "220px" }}
+              loading="lazy"
             />
           </div>
-
           {/* Content */}
-          <div className="lg:w-1/2 p-6 sm:p-8 flex flex-col justify-center">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="tag">Industrial Automation</span>
-              <span className="tag">PLC</span>
-            </div>
+          <div className="flex-1 p-6 sm:p-8 flex flex-col justify-center">
+            {project.subtitle && (
+              <p className="text-xs font-medium mb-2" style={{ color: "var(--text-muted)" }}>{project.subtitle}</p>
+            )}
             <h3 className="text-xl sm:text-2xl font-bold mb-3 leading-snug" style={{ color: "var(--text-primary)" }}>
-              Automated Palletizing System
+              {project.title}
             </h3>
-            <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--text-secondary)" }}>
-              A fully automated palletizing system programmed in Siemens TIA Portal with Factory I/O simulation — implementing conveyor sequencing, box detection, counter-controlled layer logic and pallet management using Ladder Logic on an S7 PLC.
+            <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
+              {project.shortDescription}
             </p>
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {["Siemens TIA Portal", "S7 PLC", "Ladder Logic", "Factory I/O", "Sensors", "Actuators"].map(t => (
+            <div className="flex flex-wrap gap-1.5 mb-5">
+              {project.technologies.slice(0, 6).map(t => (
                 <span key={t} className="tag">{t}</span>
               ))}
             </div>
@@ -89,9 +93,9 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
-  const featuredProject = projects.find(p => p.id === "palletizing-system")!;
+  const featuredProjects = projects.filter(p => FEATURED_IDS.includes(p.id));
   const filtered = activeFilter === "all"
-    ? projects.filter(p => p.id !== "palletizing-system")
+    ? projects.filter(p => !FEATURED_IDS.includes(p.id))
     : projects.filter(p => p.category === activeFilter);
 
   const showFeatured = activeFilter === "all";
@@ -105,13 +109,18 @@ export default function Projects() {
           description="Engineering and software projects — each with a detailed case study explaining the problem, approach and result."
         />
 
-        {/* Featured project */}
-        {showFeatured && (
-          <FeaturedProject onView={() => setSelectedProject(featuredProject)} />
-        )}
+        {/* Featured banners — both PLC projects */}
+        {showFeatured && featuredProjects.map((p, i) => (
+          <FeaturedBanner
+            key={p.id}
+            project={p}
+            onView={() => setSelectedProject(p)}
+            delay={i * 0.12}
+          />
+        ))}
 
         {/* Filter tabs */}
-        <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Project category filter">
+        <div className="flex flex-wrap gap-2 mb-8 mt-2" role="tablist" aria-label="Project category filter">
           {filters.map((filter) => (
             <button
               key={filter.value}
@@ -131,20 +140,30 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Projects grid */}
+        {/* Grid — non-featured projects (or filtered results) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((project, i) => (
             <ProjectCard
               key={project.id}
               project={project}
               onViewDetail={setSelectedProject}
-              delay={i * 0.1}
+              delay={i * 0.08}
+              visible={inView}
+            />
+          ))}
+          {/* When filtering by automation, show featured ones as cards too */}
+          {activeFilter === "automation" && featuredProjects.map((p, i) => (
+            <ProjectCard
+              key={p.id}
+              project={p}
+              onViewDetail={setSelectedProject}
+              delay={(filtered.length + i) * 0.08}
               visible={inView}
             />
           ))}
         </div>
 
-        {filtered.length === 0 && activeFilter !== "all" && (
+        {filtered.length === 0 && !["all", "automation"].includes(activeFilter) && (
           <div className="text-center py-16" style={{ color: "var(--text-muted)" }}>
             <p className="text-base">No projects in this category yet.</p>
           </div>
