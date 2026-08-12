@@ -67,7 +67,7 @@ export const projects: Project[] = [
         { src: "/PALLEITIZER/pall-02.png", caption: "TIA Portal — PLC program with S7-PLCSIM Advanced running" },
         { src: "/PALLEITIZER/pall-03.png", caption: "Factory I/O — Sensor/actuator mapping with active PLC connection" },
       ],
-      video: { src: "/palletizer.mp4", poster: "/PALLEITIZER/pall-01.png", label: "Live Factory I/O Simulation" },
+      video: { src: "https://www.youtube.com/embed/KHRTs7Sx-lM", poster: "/PALLEITIZER/pall-01.png", label: "Live Factory I/O Simulation" },
     },
     featured: true,
     detail: {
@@ -130,7 +130,7 @@ export const projects: Project[] = [
         { src: "/SORT BY HEIGHT ADV/sort-03.png", caption: "S7-PLCSIM V19 — Virtual PLC running the control program" },
         { src: "/SORT BY HEIGHT ADV/sort-04.png", caption: "Factory I/O — I/O mapping and simulation interface" },
       ],
-      video: { src: "/sort-by-height.mp4", poster: "/SORT BY HEIGHT ADV/sort-01.png", label: "Live Factory I/O Simulation" },
+      video: { src: "https://www.youtube.com/embed/8cwVARHYwYQ", poster: "/SORT BY HEIGHT ADV/sort-01.png", label: "Live Factory I/O Simulation" },
     },
     featured: false,
     detail: {

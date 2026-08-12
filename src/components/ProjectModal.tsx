@@ -75,8 +75,9 @@ function ImageGallery({ images }: { images: { src: string; caption: string }[] }
   );
 }
 
-// ── Video player ─────────────────────────────────────────────────────────────
+// ── Video player — supports YouTube embed URLs and direct mp4 ────────────────
 function VideoPlayer({ src, poster, label }: { src: string; poster?: string; label: string }) {
+  const isYouTube = src.includes("youtube.com/embed");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -96,27 +97,41 @@ function VideoPlayer({ src, poster, label }: { src: string; poster?: string; lab
         </p>
       </div>
       <div className="relative rounded-xl overflow-hidden" style={{ backgroundColor: "#000", aspectRatio: "16/9" }}>
-        <video
-          ref={videoRef}
-          src={src}
-          poster={poster}
-          className="w-full h-full object-contain"
-          preload="metadata"
-          playsInline
-          controls
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-        />
-        {!playing && (
-          <button onClick={handlePlay}
-            className="absolute inset-0 flex items-center justify-center"
-            style={{ background: "rgba(0,0,0,0.3)", border: "none", cursor: "pointer" }}
-            aria-label="Play video">
-            <div className="w-14 h-14 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: "var(--accent)", color: "#fff" }}>
-              <Play size={22} fill="currentColor" />
-            </div>
-          </button>
+        {isYouTube ? (
+          <iframe
+            src={`${src}?rel=0&modestbranding=1`}
+            title={label}
+            className="w-full h-full"
+            style={{ border: "none" }}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        ) : (
+          <>
+            <video
+              ref={videoRef}
+              src={src}
+              poster={poster}
+              className="w-full h-full object-contain"
+              preload="metadata"
+              playsInline
+              controls
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+            />
+            {!playing && (
+              <button onClick={handlePlay}
+                className="absolute inset-0 flex items-center justify-center"
+                style={{ background: "rgba(0,0,0,0.3)", border: "none", cursor: "pointer" }}
+                aria-label="Play video">
+                <div className="w-14 h-14 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: "var(--accent)", color: "#fff" }}>
+                  <Play size={22} fill="currentColor" />
+                </div>
+              </button>
+            )}
+          </>
         )}
       </div>
     </div>
